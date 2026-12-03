@@ -1,0 +1,4 @@
+import {requireGuest} from "../../_lib/auth";
+import {updateProfile} from "../../_lib/actions";
+export const metadata={title:"Guest profile"};
+export default async function Page({searchParams}){const guest=await requireGuest("/account/profile"),q=await searchParams;return <><h1 className="text-3xl text-accent-400 mb-6">Update your guest profile</h1><form action={updateProfile} className="bg-primary-900 p-6 grid gap-5 max-w-xl"><label>Full name<input className="field" name="name" defaultValue={guest.name} maxLength={80} required/></label><label>Email address<input className="field opacity-70" value={guest.email} disabled readOnly/></label><label>Where are you from?<input className="field" name="nationality" defaultValue={guest.nationality} maxLength={80}/></label>{q.saved&&<p role="status">Profile updated.</p>}{typeof q.error==="string"&&<p role="alert" className="text-red-300">{q.error}</p>}<button className="btn">Update profile</button></form></>}
